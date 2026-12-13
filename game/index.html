@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bannerfall Tactics — a turn-based tactics game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brandMark" aria-hidden="true"></span>
+      <div>
+        <h1>Bannerfall Tactics</h1>
+        <p id="chapterLine">Chapter 1 · The Thorn Ford</p>
+      </div>
+    </div>
+    <div id="phaseBox">
+      <span id="turnBadge">Turn 1</span>
+      <span id="phaseBadge" class="player">Player Phase</span>
+      <span id="armyBadge">Heroes 6 · Foes 8</span>
+    </div>
+    <div id="topButtons">
+      <button id="helpBtn" type="button">? Help</button>
+      <button id="soundBtn" type="button">Sound: On</button>
+      <button id="endTurnBtn" type="button" class="primary">End Turn ⏎</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="boardWrap">
+      <canvas id="board" width="816" height="584" aria-label="Tactics battle board"></canvas>
+      <div id="objectiveBar">
+        <strong id="objectiveText">Objective: rout every foe on the map.</strong>
+        <span id="terrainText">Hover a tile to inspect terrain.</span>
+      </div>
+      <div id="controlsBar">
+        <span><kbd>Click</kbd> select / move / attack</span>
+        <span><kbd>WASD</kbd>/<kbd>←↑↓→</kbd> cursor</span>
+        <span><kbd>Enter</kbd> confirm</span>
+        <span><kbd>Tab</kbd> next hero</span>
+        <span><kbd>Esc</kbd> cancel</span>
+        <span><kbd>E</kbd> end turn</span>
+      </div>
+    </section>
+
+    <aside id="sidePanel">
+      <section class="panel" id="orderPanel">
+        <h2>Turn Order <span class="hint">by speed</span></h2>
+        <div id="turnOrder"></div>
+      </section>
+
+      <section class="panel" id="unitPanel">
+        <h2 id="unitTitle">Select a hero</h2>
+        <div id="unitCard">
+          <p class="muted">Blue tiles are where a hero can move. Red tiles are where their weapon can reach. Forest and hills protect the unit standing on them.</p>
+        </div>
+        <div id="actionRow">
+          <button id="attackBtn" type="button" disabled>⚔ Attack</button>
+          <button id="abilityBtn" type="button" disabled>✦ Ability</button>
+          <button id="waitBtn" type="button" disabled>Wait</button>
+        </div>
+      </section>
+
+      <section class="panel" id="forecastPanel">
+        <h2>Battle Forecast</h2>
+        <div id="forecastBody"><p class="muted">Aim at a foe to preview damage, hit chance and the counterattack before you commit.</p></div>
+      </section>
+
+      <section class="panel" id="logPanel">
+        <h2>Battle Log</h2>
+        <ol id="battleLog"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <div id="overlay" class="hidden" role="dialog" aria-modal="true">
+    <div id="overlayCard">
+      <p id="overlayKicker">Bannerfall Tactics</p>
+      <h2 id="overlayTitle">Raise the banner</h2>
+      <div id="overlayBody"></div>
+      <div id="overlayButtons"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

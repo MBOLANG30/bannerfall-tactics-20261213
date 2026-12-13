@@ -1,0 +1,153 @@
+/* Bannerfall Tactics — layout and panels. The board itself is canvas-drawn. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(1100px 520px at 18% -8%, #3d4a2e 0%, transparent 60%),
+    radial-gradient(900px 600px at 105% 110%, #4a2f22 0%, transparent 55%),
+    linear-gradient(160deg, #1c2118, #12160f 70%);
+  color: #f0e6cf;
+  min-height: 100vh;
+}
+#app { width: 1280px; max-width: 100vw; margin: 0 auto; padding: 8px 14px 8px; }
+
+/* ---------- top bar ---------- */
+#topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 6px 14px; margin-bottom: 8px;
+  background: linear-gradient(180deg, #2e3626, #222a1c);
+  border: 1px solid #57663f; border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,240,200,.12);
+}
+#brand { display: flex; align-items: center; gap: 12px; min-width: 300px; }
+#brandMark {
+  width: 34px; height: 42px; flex: none; position: relative;
+  background: linear-gradient(180deg, #b03a2e, #7e241b);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  box-shadow: inset 0 0 0 2px rgba(255,220,150,.5);
+}
+#brandMark::after {
+  content: ""; position: absolute; left: 50%; top: 7px; width: 13px; height: 13px;
+  transform: translateX(-50%) rotate(45deg); background: #f4c95d;
+}
+#brand h1 { margin: 0; font-size: 27px; letter-spacing: .5px; color: #f7ead0; text-shadow: 0 2px 3px rgba(0,0,0,.6); }
+#chapterLine { margin: 1px 0 0; font-size: 14px; color: #cdbd8f; font-style: italic; }
+#phaseBox { display: flex; gap: 8px; align-items: center; }
+#phaseBox span {
+  padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: bold;
+  background: #171d12; border: 1px solid #4c5a38; color: #e8dcbb; white-space: nowrap;
+}
+#phaseBadge.player { background: linear-gradient(180deg, #2c5f9e, #1d4372); border-color: #7fb0e0; color: #eaf4ff; }
+#phaseBadge.enemy { background: linear-gradient(180deg, #9e2c2c, #6e1d1d); border-color: #e08a7f; color: #ffece8; }
+#topButtons { display: flex; gap: 8px; }
+button {
+  font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer;
+  padding: 8px 14px; border-radius: 9px; color: #f0e6cf;
+  background: linear-gradient(180deg, #46543a, #323f29);
+  border: 1px solid #6d7f52; box-shadow: 0 3px 8px rgba(0,0,0,.4);
+}
+button:hover:not(:disabled) { filter: brightness(1.15); }
+button:disabled { opacity: .38; cursor: default; }
+button.primary { background: linear-gradient(180deg, #c98a2d, #9a6414); border-color: #f0c169; color: #fff6e0; }
+
+/* ---------- stage ---------- */
+#stage { display: flex; gap: 12px; align-items: flex-start; }
+#boardWrap { flex: none; }
+#board {
+  display: block; width: 816px; height: 584px; border-radius: 12px;
+  border: 2px solid #57663f; box-shadow: 0 10px 28px rgba(0,0,0,.55);
+  background: #5d7a3c; cursor: pointer;
+}
+#objectiveBar, #controlsBar {
+  margin-top: 8px; padding: 7px 12px; border-radius: 9px; font-size: 14px;
+  background: rgba(23,29,18,.92); border: 1px solid #4c5a38;
+  display: flex; justify-content: space-between; gap: 14px;
+}
+#objectiveText { color: #f4c95d; }
+#terrainText { color: #cdbd8f; text-align: right; }
+#controlsBar { justify-content: flex-start; flex-wrap: wrap; color: #b9ab84; font-size: 13px; }
+kbd {
+  background: #2e3626; border: 1px solid #6d7f52; border-bottom-width: 2px;
+  border-radius: 4px; padding: 0 5px; font-family: inherit; color: #f0e6cf;
+}
+
+/* ---------- side panel ---------- */
+#sidePanel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.panel {
+  background: linear-gradient(180deg, rgba(46,54,38,.97), rgba(32,40,26,.97));
+  border: 1px solid #57663f; border-radius: 12px; padding: 8px 13px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.4);
+}
+.panel h2 { margin: 0 0 6px; font-size: 15px; letter-spacing: .6px; text-transform: uppercase; color: #f4c95d; }
+.panel h2 .hint { font-size: 11px; color: #a99a72; text-transform: none; letter-spacing: 0; }
+.muted { color: #b9ab84; font-size: 14px; line-height: 1.45; margin: 0; }
+
+#turnOrder { display: flex; flex-wrap: wrap; gap: 5px; }
+.orderChip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px 3px 4px;
+  border-radius: 999px; font-size: 12.5px; font-weight: bold; border: 1px solid;
+}
+.orderChip .dot { width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: #fff; }
+.orderChip.hero { background: #1d4372; border-color: #7fb0e0; color: #eaf4ff; }
+.orderChip.hero .dot { background: #2c5f9e; }
+.orderChip.foe { background: #6e1d1d; border-color: #e08a7f; color: #ffece8; }
+.orderChip.foe .dot { background: #9e2c2c; }
+.orderChip.done { opacity: .42; }
+.orderChip.active { outline: 2px solid #f4c95d; outline-offset: 1px; }
+
+#unitCard .unitHead { display: flex; justify-content: space-between; align-items: baseline; }
+#unitCard .unitName { font-size: 21px; font-weight: bold; color: #f7ead0; }
+#unitCard .unitClass { font-size: 13px; color: #cdbd8f; font-style: italic; }
+.hpTrack { height: 13px; border-radius: 7px; background: #141a10; border: 1px solid #57663f; overflow: hidden; margin: 6px 0 3px; }
+.hpFill { height: 100%; background: linear-gradient(90deg, #58b368, #8fd07a); transition: width .35s; }
+.hpFill.low { background: linear-gradient(90deg, #c0392b, #e67e22); }
+.hpText { font-size: 13px; color: #e8dcbb; }
+.statGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 7px 0 5px; }
+.statCell { background: #171d12; border: 1px solid #4c5a38; border-radius: 8px; text-align: center; padding: 3px 2px; }
+.statCell b { display: block; font-size: 16px; color: #f7ead0; }
+.statCell span { font-size: 10.5px; letter-spacing: .8px; color: #a99a72; text-transform: uppercase; }
+.abilityLine { font-size: 13.5px; line-height: 1.4; color: #e8dcbb; margin: 4px 0 0; }
+.abilityLine b { color: #f4c95d; }
+#actionRow { display: flex; gap: 8px; margin-top: 7px; }
+#actionRow button { flex: 1; padding: 7px 4px; }
+#attackBtn:not(:disabled) { background: linear-gradient(180deg, #b03a2e, #7e241b); border-color: #e08a7f; }
+#abilityBtn:not(:disabled) { background: linear-gradient(180deg, #6d4a9e, #4a2f72); border-color: #b79fe0; }
+
+#forecastBody .versus { display: flex; align-items: stretch; gap: 8px; }
+.fighter { flex: 1; background: #171d12; border: 1px solid #4c5a38; border-radius: 9px; padding: 5px 9px; }
+.fighter.hero { border-color: #7fb0e0; } .fighter.foe { border-color: #e08a7f; }
+.fighter .fname { font-weight: bold; font-size: 15px; }
+.fighter .fhp { font-size: 12.5px; color: #cdbd8f; }
+.fighter .fdmg { font-size: 18px; font-weight: bold; color: #f4c95d; margin-top: 1px; }
+.fighter .fdetail { font-size: 12.5px; color: #e8dcbb; line-height: 1.5; }
+.vsMark { align-self: center; font-style: italic; color: #a99a72; }
+.forecastNote { font-size: 13px; color: #b9ab84; margin: 7px 0 0; line-height: 1.4; }
+
+#logPanel { flex: 1; }
+#battleLog { margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.42; color: #e8dcbb; }
+#battleLog li { padding: 2px 0 2px 14px; position: relative; border-bottom: 1px dashed rgba(109,127,82,.35); }
+#battleLog li::before { content: "›"; position: absolute; left: 2px; color: #f4c95d; font-weight: bold; }
+#battleLog li.good { color: #a8dd9a; } #battleLog li.bad { color: #f0a49a; } #battleLog li.turn { color: #f4c95d; font-weight: bold; }
+
+/* ---------- overlay ---------- */
+#overlay {
+  position: fixed; inset: 0; display: grid; place-items: center; z-index: 10;
+  background: rgba(10, 13, 8, .48);
+}
+#overlay.hidden { display: none; }
+#overlayCard {
+  width: 620px; max-width: 94vw; max-height: 92vh; overflow: auto; text-align: center;
+  padding: 30px 40px 26px; border-radius: 16px;
+  background: linear-gradient(180deg, #333f29, #232c1c);
+  border: 2px solid #8a9a63; box-shadow: 0 24px 60px rgba(0,0,0,.65);
+}
+#overlayKicker { margin: 0; letter-spacing: 3px; text-transform: uppercase; font-size: 12px; color: #cdbd8f; }
+#overlayTitle { margin: 6px 0 12px; font-size: 40px; color: #f7ead0; text-shadow: 0 3px 5px rgba(0,0,0,.6); }
+#overlayBody { font-size: 16px; line-height: 1.55; color: #e8dcbb; text-align: left; }
+#overlayBody p { margin: 8px 0; }
+#overlayBody .center { text-align: center; }
+#overlayBody table { margin: 10px auto; border-collapse: collapse; font-size: 14.5px; }
+#overlayBody td, #overlayBody th { padding: 4px 12px; border-bottom: 1px solid rgba(138,154,99,.4); text-align: left; }
+#overlayButtons { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+#overlayButtons button { padding: 11px 22px; font-size: 16px; }
